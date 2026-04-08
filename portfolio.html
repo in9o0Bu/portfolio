@@ -1,0 +1,1957 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PORTFOLIO - 张诣航 / Zhang Yh</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+
+    <link rel="stylesheet" href="LiquidEther.css">
+    <link rel="stylesheet" href="BorderGlow.css">
+    <link rel="stylesheet" href="TiltedCard.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Ma Shan Zheng', 'ZCOOL QingKe HuangYou', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: transparent;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Navigation Styles */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: transparent;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            height: 112px;
+        }
+
+        .nav-center {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 20px;
+            width: auto;
+        }
+
+        /* Day mode - Black logo */
+        [data-theme="light"] .logo img {
+            content: url('logo-black.png');
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #9ca3af;
+            text-decoration: none;
+            font-size: 1.125rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #fff;
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(to right, #a855f7, #ec4899);
+        }
+
+        .star-icon {
+            width: 20px;
+            height: 20px;
+            fill: #fbbf24;
+            color: #fbbf24;
+        }
+
+        .nav-button {
+            padding: 0.5rem 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: transparent;
+            color: #fff;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .nav-button:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Theme Toggle Button */
+        .theme-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: transparent;
+            color: #fff;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-left: 1rem;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .theme-toggle svg {
+            transition: transform 0.3s ease;
+        }
+
+        .theme-toggle:hover svg {
+            transform: rotate(15deg);
+        }
+
+        /* Theme Variables - Night Mode (Default) */
+        :root {
+            --bg-color: #000000;
+            --text-color: #ffffff;
+            --text-secondary: #9ca3af;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --card-bg: rgba(0, 0, 0, 0.7);
+            --nav-bg: transparent;
+            --input-bg: rgba(255, 255, 255, 0.05);
+            --hover-bg: rgba(255, 255, 255, 0.1);
+            --link-color: #9ca3af;
+            --link-hover: #ffffff;
+            --accent-gradient: linear-gradient(to right, #a855f7, #ec4899);
+        }
+
+        /* Theme Variables - Day Mode */
+        [data-theme="light"] {
+            --bg-color: #ffffff;
+            --text-color: #1f2937;
+            --text-secondary: #6b7280;
+            --border-color: rgba(0, 0, 0, 0.1);
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --nav-bg: rgba(255, 255, 255, 0.9);
+            --input-bg: rgba(0, 0, 0, 0.05);
+            --hover-bg: rgba(0, 0, 0, 0.05);
+            --link-color: #6b7280;
+            --link-hover: #1f2937;
+            --accent-gradient: linear-gradient(to right, #7c3aed, #db2777);
+        }
+
+        /* Apply Theme Variables */
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+
+        nav {
+            background: var(--nav-bg);
+            border-bottom: 1px solid var(--border-color);
+            transition: background 0.5s ease, border-color 0.5s ease;
+        }
+
+        .nav-links a {
+            color: var(--link-color);
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--link-hover);
+        }
+
+        .nav-links a.active::after {
+            background: var(--accent-gradient);
+        }
+
+        .theme-toggle {
+            border-color: var(--border-color);
+            color: var(--text-color);
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            background: var(--hover-bg);
+            border-color: var(--link-color);
+        }
+
+        .section {
+            background: var(--card-bg);
+            border-top: 1px solid var(--border-color);
+            transition: background 0.5s ease, border-color 0.5s ease;
+        }
+
+        .section-title {
+            background: var(--accent-gradient);
+            background-size: 200% auto;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            transition: color 0.5s ease;
+        }
+
+        .work-item-content h3 {
+            color: var(--text-color);
+            transition: color 0.5s ease;
+        }
+
+        .work-item-content p,
+        .work-content {
+            color: var(--text-secondary);
+            transition: color 0.5s ease;
+        }
+
+        .contact-item {
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: var(--hover-bg);
+            border-color: var(--border-color);
+        }
+
+        .contact-item svg {
+            color: #a855f7;
+        }
+
+        .hero-quote {
+            color: var(--text-secondary);
+            transition: color 0.5s ease;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #a855f7;
+            box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.1);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--text-secondary);
+        }
+
+        footer {
+            background: var(--card-bg);
+            border-top: 1px solid var(--border-color);
+            color: var(--text-color);
+            transition: background 0.5s ease, border-color 0.5s ease, color 0.5s ease;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: var(--text-secondary);
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--text-color);
+        }
+
+        .footer-bottom {
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-color);
+            transition: color 0.5s ease, border-color 0.5s ease;
+        }
+
+        /* Day mode specific adjustments */
+        [data-theme="light"] .theme-toggle .sun-icon {
+            display: none;
+        }
+
+        [data-theme="light"] .theme-toggle .moon-icon {
+            display: block !important;
+        }
+
+        [data-theme="dark"] .theme-toggle .sun-icon,
+        :root:not([data-theme="light"]) .theme-toggle .sun-icon {
+            display: block;
+        }
+
+        /* Day mode - Contact items text color */
+        [data-theme="light"] .contact-item {
+            color: #000000;
+        }
+
+        [data-theme="light"] .contact-item span {
+            color: #000000;
+        }
+
+        /* Day mode - Work item titles */
+        [data-theme="light"] .work-item-content h3 {
+            color: #000000;
+        }
+
+        /* Day mode - Footer text */
+        [data-theme="light"] .footer-section h3 {
+            color: #000000;
+        }
+
+        [data-theme="light"] .footer-section li {
+            color: #000000;
+        }
+
+        [data-theme="light"] .footer-bottom {
+            color: #000000;
+        }
+
+        /* Day mode - Section subtitles */
+        [data-theme="light"] .section-subtitle {
+            color: #374151;
+        }
+
+        /* Day mode - Glass effect for navigation */
+        [data-theme="light"] nav {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px) saturate(1.8);
+            -webkit-backdrop-filter: blur(10px) saturate(1.8);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        [data-theme="light"] .nav-links a {
+            color: #374151;
+        }
+
+        [data-theme="light"] .nav-links a:hover,
+        [data-theme="light"] .nav-links a.active {
+            color: #000000;
+        }
+
+        [data-theme="light"] .theme-toggle {
+            border-color: rgba(0, 0, 0, 0.2);
+            color: #374151;
+        }
+
+        [data-theme="light"] .theme-toggle:hover {
+            background: rgba(0, 0, 0, 0.05);
+            border-color: rgba(0, 0, 0, 0.3);
+        }
+
+        [data-theme="dark"] .theme-toggle .moon-icon,
+        :root:not([data-theme="light"]) .theme-toggle .moon-icon {
+            display: none !important;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            padding: 0.5rem;
+            position: absolute;
+            right: 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        #liquid-ether-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+        }
+
+
+
+        /* Content */
+        .hero-content {
+            max-width: 64rem;
+            margin: 0 auto;
+            padding: 0 2rem;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: 6rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #a855f7, #ec4899, #a855f7);
+            background-size: 200% auto;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient 8s ease infinite;
+        }
+
+        .hero-subtitle {
+            font-size: 3rem;
+            font-weight: 300;
+            margin-bottom: 4rem;
+            letter-spacing: 0.025em;
+        }
+
+        .contact-grid {
+            display: flex;
+            gap: 0.75rem;
+            max-width: 48rem;
+            margin: 0 auto 3rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 0.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            color: #d1d5db;
+            backdrop-filter: blur(4px);
+            transition: all 0.3s;
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(168, 85, 247, 0.3);
+        }
+
+        .contact-item svg {
+            width: 16px;
+            height: 16px;
+            color: #a855f7;
+        }
+
+        .hero-quote {
+            font-style: italic;
+            color: #9ca3af;
+            font-size: 1.125rem;
+            line-height: 1.75;
+            max-width: 42rem;
+            margin: 0 auto 3rem;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(to right, #3b82f6, #8b5cf6, #ec4899);
+            background-size: 200% auto;
+            color: #fff;
+            border: none;
+            border-radius: 9999px;
+            font-size: 1.125rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.5s;
+            animation: gradient 8s ease infinite;
+            text-decoration: none;
+        }
+
+        .cta-button:hover {
+            box-shadow: 0 20px 50px rgba(168, 85, 247, 0.5);
+        }
+
+        .cta-button svg {
+            width: 20px;
+            height: 20px;
+            transition: transform 0.3s;
+        }
+
+        .cta-button:hover svg {
+            transform: translateY(4px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator svg {
+            width: 24px;
+            height: 24px;
+            color: #6b7280;
+        }
+
+        /* Footer */
+        footer {
+            background: transparent;
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            padding: 3rem 0;
+        }
+
+        .footer-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section.gradient-title h3 {
+            background: linear-gradient(to right, #a855f7, #ec4899);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #9ca3af;
+            font-size: 0.875rem;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #fff;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-bottom {
+            max-width: 1280px;
+            margin: 2rem auto 0;
+            padding: 2rem 2rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: #9ca3af;
+            font-size: 0.875rem;
+        }
+
+        /* Sections */
+        .section {
+            padding: 8rem 0;
+            background: transparent;
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .section-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            text-align: left;
+        }
+
+        .section-title {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #a855f7, #ec4899, #a855f7);
+            background-size: 200% auto;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient 8s ease infinite;
+            text-align: left;
+        }
+        
+        /* TextType styles */
+        .text-type {
+            display: inline-block;
+        }
+        
+        .text-type__content {
+            white-space: nowrap;
+        }
+        
+        .text-type__cursor {
+            display: inline-block;
+            margin-left: 2px;
+            animation: cursor-blink 0.5s infinite;
+        }
+        
+        .text-type__cursor--hidden {
+            opacity: 0;
+        }
+        
+        @keyframes cursor-blink {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0;
+            }
+        }
+
+        .section-subtitle {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 4rem;
+            color: #9ca3af;
+        }
+
+        /* Work Grid */
+        .work-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .work-item {
+            transition: all 0.3s;
+        }
+
+        .work-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .work-item-content h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .work-item-content p {
+            color: #9ca3af;
+            line-height: 1.6;
+        }
+
+        .work-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            padding: 0 1.5rem;
+            color: #9ca3af;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 0.5rem;
+        }
+
+        .work-item:hover .work-content {
+            max-height: 1000px; /* Increased max-height to show full image */
+            padding: 1.5rem;
+            transition: max-height 0.5s ease-in, padding 0.3s ease-in;
+        }
+
+        .work-content p {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .work-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Gallery Grid - Waterfall Layout with CSS Columns */
+        .gallery-grid {
+            column-count: 3;
+            column-gap: 1.5rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+            position: relative;
+            cursor: pointer;
+            perspective: 1000px;
+        }
+
+        .tilted-card-figure {
+            margin: 0;
+            padding: 0;
+            position: relative;
+            width: 100%;
+        }
+
+        .tilted-card-inner {
+            position: relative;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .tilted-card-img {
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .gallery-grid {
+                column-count: 2;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gallery-grid {
+                column-count: 1;
+            }
+        }
+
+        .tilted-card-caption {
+            display: none;
+        }
+
+        /* Hidden gallery items */
+        .gallery-item.hidden {
+            display: none;
+        }
+
+        /* Load More Button */
+        .gallery-more-container {
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .load-more-btn {
+            padding: 1rem 2.5rem;
+            background: linear-gradient(to right, #3b82f6, #8b5cf6, #ec4899);
+            background-size: 200% auto;
+            color: #fff;
+            border: none;
+            border-radius: 9999px;
+            font-size: 1.125rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.5s;
+            animation: gradient 8s ease infinite;
+        }
+
+        .load-more-btn:hover {
+            box-shadow: 0 20px 50px rgba(168, 85, 247, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .load-more-btn.hidden {
+            display: none;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-form form {
+            padding: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0.5rem;
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: rgba(168, 85, 247, 0.5);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #9ca3af;
+        }
+
+        .submit-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(to right, #3b82f6, #8b5cf6, #ec4899);
+            background-size: 200% auto;
+            color: #fff;
+            border: none;
+            border-radius: 9999px;
+            font-size: 1.125rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.5s;
+            animation: gradient 8s ease infinite;
+        }
+
+        .submit-button:hover {
+            box-shadow: 0 20px 50px rgba(168, 85, 247, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* Career Section */
+        :root { 
+            --hue: 27; 
+            --sat: 69%; 
+            --white: hsl(0, 0%, 100%); 
+            --purple-primary: rgba(132, 0, 255, 1); 
+            --purple-glow: rgba(132, 0, 255, 0.2); 
+            --purple-border: rgba(132, 0, 255, 0.8); 
+            --border-color: #392e4e; 
+            --background-dark: #060010; 
+            color-scheme: light dark; 
+        } 
+
+        .card-grid { 
+            display: grid; 
+            gap: 0.5em; 
+            padding: 0.75em; 
+            max-width: 54em; 
+            font-size: clamp(1rem, 0.9rem + 0.5vw, 1.5rem); 
+        } 
+
+        .magic-bento-card { 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: space-between; 
+            position: relative; 
+            min-height: 200px; 
+            width: 100%; 
+            max-width: 100%; 
+            padding: 1.25em; 
+            border-radius: 20px; 
+            border: 1px solid var(--border-color); 
+            background: var(--background-dark); 
+            font-weight: 300; 
+            overflow: visible; 
+            transition: all 0.3s ease; 
+
+            --glow-x: 50%; 
+            --glow-y: 50%; 
+            --glow-intensity: 0; 
+            --glow-radius: 200px; 
+        } 
+
+        .magic-bento-card:hover { 
+            transform: translateY(-2px); 
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15); 
+        } 
+
+        .magic-bento-card__header, 
+        .magic-bento-card__content { 
+            display: flex; 
+            position: relative; 
+            color: var(--white); 
+        } 
+
+        /* Light mode styles */
+        [data-theme="light"] .magic-bento-card {
+            background: #ffffff;
+            border-color: #e5e7eb;
+        }
+
+        [data-theme="light"] .magic-bento-card__header,
+        [data-theme="light"] .magic-bento-card__content {
+            color: #374151;
+        }
+
+        [data-theme="light"] .magic-bento-card--border-glow::after {
+            background: radial-gradient(
+                var(--glow-radius) circle at var(--glow-x) var(--glow-y),
+                rgba(132, 0, 255, calc(var(--glow-intensity) * 0.8)) 0%,
+                rgba(132, 0, 255, calc(var(--glow-intensity) * 0.4)) 30%,
+                transparent 60%
+            );
+        }
+
+        [data-theme="light"] .magic-bento-card--border-glow:hover {
+            box-shadow:
+                0 4px 20px rgba(46, 24, 78, 0.1),
+                0 0 30px var(--purple-glow);
+        } 
+
+        .magic-bento-card__header { 
+            gap: 0.75em; 
+            justify-content: space-between; 
+        } 
+
+        .magic-bento-card__content { 
+            flex-direction: column; 
+        } 
+
+        .magic-bento-card__label { 
+            font-size: 18px; 
+        } 
+
+        .magic-bento-card__title, 
+        .magic-bento-card__description { 
+            --clamp-title: 1; 
+            --clamp-desc: 2; 
+        } 
+
+        .magic-bento-card__title { 
+            font-weight: 400; 
+            font-size: 18px; 
+            margin: 0 0 0.25em; 
+        } 
+
+        .magic-bento-card__description { 
+            font-size: 14px; 
+            line-height: 1.4; 
+            opacity: 0.9; 
+        } 
+
+        .magic-bento-card--text-autohide .magic-bento-card__title, 
+        .magic-bento-card--text-autohide .magic-bento-card__description { 
+            display: block; 
+            overflow: visible; 
+            text-overflow: clip; 
+        } 
+
+        .magic-bento-card--text-autohide .magic-bento-card__title { 
+            -webkit-line-clamp: unset; 
+            line-clamp: unset; 
+        } 
+
+        .magic-bento-card--text-autohide .magic-bento-card__description { 
+            -webkit-line-clamp: unset; 
+            line-clamp: unset; 
+        } 
+
+        @media (max-width: 599px) { 
+            .card-grid { 
+                grid-template-columns: 1fr; 
+                width: 90%; 
+                margin: 0 auto; 
+                padding: 0.5em; 
+            } 
+
+            .magic-bento-card { 
+                width: 100%; 
+                min-height: 180px; 
+            } 
+        } 
+
+        @media (min-width: 600px) { 
+            .card-grid { 
+                grid-template-columns: repeat(2, 1fr); 
+            } 
+        } 
+
+        @media (min-width: 1024px) { 
+            .card-grid { 
+                grid-template-columns: repeat(4, 1fr); 
+            } 
+
+            .magic-bento-card:nth-child(3) { 
+                grid-column: span 2; 
+                grid-row: span 2; 
+            } 
+
+            .magic-bento-card:nth-child(4) { 
+                grid-column: 1 / span 2; 
+                grid-row: 2 / span 2; 
+            } 
+
+            .magic-bento-card:nth-child(6) { 
+                grid-column: 4; 
+                grid-row: 3; 
+            } 
+        } 
+
+        /* Border glow effect */ 
+        .magic-bento-card--border-glow::after { 
+            content: ''; 
+            position: absolute; 
+            inset: 0; 
+            padding: 6px; 
+            background: radial-gradient( 
+                var(--glow-radius) circle at var(--glow-x) var(--glow-y), 
+                rgba(132, 0, 255, calc(var(--glow-intensity) * 0.8)) 0%, 
+                rgba(132, 0, 255, calc(var(--glow-intensity) * 0.4)) 30%, 
+                transparent 60% 
+            ); 
+            border-radius: inherit; 
+            -webkit-mask: 
+                linear-gradient(#fff 0 0) content-box, 
+                linear-gradient(#fff 0 0); 
+            -webkit-mask-composite: xor; 
+            mask: 
+                linear-gradient(#fff 0 0) content-box, 
+                linear-gradient(#fff 0 0); 
+            mask-composite: exclude; 
+            pointer-events: none; 
+            opacity: 1; 
+            transition: opacity 0.3s ease; 
+            z-index: 1; 
+        } 
+
+        .magic-bento-card--border-glow:hover::after { 
+            opacity: 1; 
+        } 
+
+        .magic-bento-card--border-glow:hover { 
+            box-shadow: 
+                0 4px 20px rgba(46, 24, 78, 0.4), 
+                0 0 30px var(--purple-glow); 
+        } 
+
+        .particle-container { 
+            position: relative; 
+            overflow: hidden; 
+        } 
+
+        .particle::before { 
+            content: ''; 
+            position: absolute; 
+            top: -2px; 
+            left: -2px; 
+            right: -2px; 
+            bottom: -2px; 
+            background: rgba(132, 0, 255, 0.2); 
+            border-radius: 50%; 
+            z-index: -1; 
+        } 
+
+        .particle-container:hover { 
+            box-shadow: 
+                0 4px 20px rgba(46, 24, 78, 0.2), 
+                0 0 30px var(--purple-glow); 
+        } 
+
+        /* Global spotlight styles */ 
+        .global-spotlight { 
+            mix-blend-mode: screen; 
+            will-change: transform, opacity; 
+            z-index: 200 !important; 
+            pointer-events: none; 
+        } 
+
+        .bento-section { 
+            position: relative; 
+            user-select: none; 
+        } 
+
+        /* Animations */
+        @keyframes gradient {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-container {
+                justify-content: center;
+                height: 80px;
+                position: relative;
+            }
+
+            .nav-center {
+                display: none;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: none;
+            }
+
+            .theme-toggle {
+                display: flex;
+                position: absolute;
+                right: 1rem;
+                top: 50%;
+                transform: translateY(-50%);
+                margin-left: 0;
+            }
+
+            .logo {
+                margin: 0 auto;
+            }
+
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.875rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .section-subtitle {
+                font-size: 1.25rem;
+            }
+
+            .work-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .hero-title {
+                font-size: 4.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 2.5rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .section-title {
+                font-size: 3rem;
+            }
+
+            .work-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+    <script>
+        // Immediately apply theme from localStorage
+        (function() {
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        })();
+    </script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <img src="logo.png" alt="Logo">
+            </a>
+            <div class="nav-center">
+                <ul class="nav-links">
+                    <li><a href="#home">首页</a></li>
+                    <li><a href="#work">作品</a></li>
+                    <li><a href="#gallery">更多</a></li>
+                    <li><a href="#contact">生涯</a></li>
+                </ul>
+            </div>
+            <!-- Theme Toggle Button -->
+            <button class="theme-toggle" id="themeToggle" aria-label="切换主题">
+                <svg class="sun-icon" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="5"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                </svg>
+                <svg class="moon-icon" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display: none;">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
+            <button class="mobile-menu-btn">
+                <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section with LiquidEther -->
+    <section id="home" class="hero">
+        <div id="liquid-ether-container"></div>
+        <!-- Overlay Content -->
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="text-type__content">PORTFOLIO</span>
+                <span class="text-type__cursor">|</span>
+            </h1>
+            <h2 class="hero-subtitle">张诣航 / Zhang Yh</h2>
+
+            <!-- Contact Info -->
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                    </svg>
+                    <span>327246941@qq.com</span>
+                </div>
+                <div class="contact-item">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                    </svg>
+                    <span>17769309157</span>
+                </div>
+                <div class="contact-item">
+                    <svg t="1774795308387" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="5680" width="24" height="24">
+                        <path d="M767.818667 409.173333C867.338667 444.266667 938.666667 539.136 938.666667 650.666667c0 42.709333-10.496 83.978667-30.261334 120.842666-1.792 3.338667-4.992 8.928-9.696 16.96l14.613334 53.557334c6.506667 23.893333-15.402667 45.813333-39.296 39.296l-53.642667-14.634667-6.229333 3.669333A254.933333 254.933333 0 0 1 682.666667 906.666667c-77.994667 0-147.84-34.88-194.805334-89.888a352.608 352.608 0 0 1-56.64 4.554666c-63.338667 0-124.266667-16.853333-177.472-48.298666-1.834667-1.088-6.410667-3.733333-13.632-7.893334l-80.544 21.653334c-23.914667 6.432-45.76-15.573333-39.146666-39.434667l21.792-78.752a961.205333 961.205333 0 0 1-15.904-27.317333A336.384 336.384 0 0 1 85.333333 480c0-188.618667 154.965333-341.333333 345.888-341.333333 159.914667 0 297.984 108.010667 335.818667 259.296 0.949333 3.765333 1.173333 7.552 0.778667 11.2z m-68.106667-13.952C662.88 282.037333 555.178667 202.666667 431.221333 202.666667 275.434667 202.666667 149.333333 326.933333 149.333333 480c0 46.272 11.498667 90.837333 33.194667 130.698667 2.88 5.290667 10.176 17.706667 21.621333 36.746666a32 32 0 0 1 3.413334 25.013334l-10.517334 37.994666 39.232-10.549333a32 32 0 0 1 24.234667 3.146667c14.272 8.192 22.773333 13.098667 25.802667 14.890666A283.882667 283.882667 0 0 0 431.221333 757.333333c6.154667 0 12.288-0.192 18.389334-0.576A255.061333 255.061333 0 0 1 426.666667 650.666667c0-141.386667 114.613333-256 256-256 5.728 0 11.413333 0.192 17.045333 0.554666z m133.706667 397.056a32 32 0 0 1 3.338666-24.725333 996.672 996.672 0 0 0 15.242667-26.293333A190.997333 190.997333 0 0 0 874.666667 650.666667c0-106.037333-85.962667-192-192-192s-192 85.962667-192 192 85.962667 192 192 192a190.933333 190.933333 0 0 0 98.570666-27.2c2.208-1.322667 8.288-4.874667 18.517334-10.837334a32 32 0 0 1 24.522666-3.210666l12.565334 3.424-3.424-12.565334zM330.666667 426.666667a42.666667 42.666667 0 1 1 0-85.333334 42.666667 42.666667 0 0 1 0 85.333334z m192 0a42.666667 42.666667 0 1 1 0-85.333334 42.666667 42.666667 0 0 1 0 85.333334z m85.333333 202.666666a32 32 0 1 1 0-64 32 32 0 0 1 0 64z m149.333333 0a32 32 0 1 1 0-64 32 32 0 0 1 0 64z" fill="#a855f7" p-id="5681"></path>
+                    </svg>
+                    <span>J_eternally_</span>
+                </div>
+
+            </div>
+
+            <!-- Quote -->
+            <p class="hero-quote">
+                "夜夜与PS、AI、CDR作伴，做梦都是大战Adobe全家桶。"
+            </p>
+
+            <!-- CTA Button -->
+            <a href="#work" class="cta-button">
+                浏览作品
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                </svg>
+            </a>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- LiquidEther Component -->
+    <script type="text/babel" src="LiquidEther.js"></script>
+
+    <!-- Work Section -->
+    <section id="work" class="section">
+        <div class="section-content">
+            <h2 class="section-title">作品</h2>
+            <p class="section-subtitle">我的项目</p>
+            <div class="work-grid">
+                <div class="work-item">
+                    <div class="work-item-content">
+                        <h3>Logo Type</h3>
+                        <p></p>
+                    </div>
+                    <div class="work-content">
+                        <a href="logo-details.html">
+                            <img src="logo设计.png" alt="Logo Type" style="width: 100%;" />
+                        </a>
+                    </div>
+                </div>
+
+                <div class="work-item">
+                    <div class="work-item-content">
+                        <h3>Event Poster</h3>
+                        <p></p>
+                    </div>
+                    <div class="work-content">
+                        <a href="event-details.html">
+                            <img src="图片3/1光瞬即逝.jpg" alt="Event Poster" style="width: 100%;" />
+                        </a>
+                    </div>
+                </div>
+
+                <div class="work-item">
+                    <div class="work-item-content">
+                        <h3>Visual Identity</h3>
+                        <p></p>
+                    </div>
+                    <div class="work-content">
+                        <a href="vi-details.html">
+                            <img src="vi.png" alt="Visual Identity" style="width: 100%;" />
+                        </a>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="section">
+        <div class="section-content">
+            <h2 class="section-title">更多</h2>
+            <p class="section-subtitle">我的创作</p>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <figure class="tilted-card-figure">
+                        <div class="tilted-card-inner">
+                            <img src="图片/图片 (3).jpg" alt="Gallery Item 1" class="tilted-card-img">
+                        </div>
+                        <figcaption class="tilted-card-caption">作品 1</figcaption>
+                    </figure>
+                </div>
+                <div class="gallery-item">
+                    <figure class="tilted-card-figure">
+                        <div class="tilted-card-inner">
+                            <img src="图片/10.jpg" alt="Gallery Item 2" class="tilted-card-img">
+                        </div>
+                        <figcaption class="tilted-card-caption">作品 2</figcaption>
+                    </figure>
+                </div>
+
+                <div class="gallery-item">
+                    <figure class="tilted-card-figure">
+                        <div class="tilted-card-inner">
+                            <img src="图片/2.jpg" alt="Gallery Item 3" class="tilted-card-img">
+                        </div>
+                        <figcaption class="tilted-card-caption">作品 3</figcaption>
+                    </figure>
+                </div>
+                <div class="gallery-item">
+                    <figure class="tilted-card-figure">
+                        <div class="tilted-card-inner">
+                            <img src="图片/16.jpg" alt="Gallery Item 4" class="tilted-card-img">
+                        </div>
+                        <figcaption class="tilted-card-caption">作品 4</figcaption>
+                    </figure>
+                </div>
+                <div class="gallery-item">
+                    <figure class="tilted-card-figure">
+                        <div class="tilted-card-inner">
+                            <img src="图片/19.jpg" alt="Gallery Item 5" class="tilted-card-img">
+                        </div>
+                        <figcaption class="tilted-card-caption">作品 5</figcaption>
+                    </figure>
+                </div>
+                <div class="gallery-item hidden">
+                    <figure class="tilted-card-figure">
+                        <div class="tilted-card-inner">
+                            <img src="图片/15.jpg" alt="Gallery Item 6" class="tilted-card-img">
+                        </div>
+                        <figcaption class="tilted-card-caption">作品 6</figcaption>
+                    </figure>
+                </div>
+                <div class="gallery-item hidden">
+                    <figure class="tilted-card-figure">
+                        <div class="tilted-card-inner">
+                            <img src="图片/7.jpg" alt="Gallery Item 7" class="tilted-card-img">
+                        </div>
+                        <figcaption class="tilted-card-caption">作品 7</figcaption>
+                    </figure>
+                </div>
+                <div class="gallery-item hidden">
+                    <figure class="tilted-card-figure">
+                        <div class="tilted-card-inner">
+                            <img src="图片/12.jpg" alt="Gallery Item 8" class="tilted-card-img">
+                        </div>
+                        <figcaption class="tilted-card-caption">作品 8</figcaption>
+                    </figure>
+                </div>
+                <div class="gallery-item hidden">
+                    <figure class="tilted-card-figure">
+                        <div class="tilted-card-inner">
+                            <img src="图片/13.jpg" alt="Gallery Item 9" class="tilted-card-img">
+                        </div>
+                        <figcaption class="tilted-card-caption">作品 9</figcaption>
+                    </figure>
+                </div>
+                <div class="gallery-item hidden">
+                    <figure class="tilted-card-figure">
+                        <div class="tilted-card-inner">
+                            <img src="图片/1.jpg" alt="Gallery Item 10" class="tilted-card-img">
+                        </div>
+                        <figcaption class="tilted-card-caption">作品 10</figcaption>
+                    </figure>
+                </div>
+                <div class="gallery-item hidden">
+                    <figure class="tilted-card-figure">
+                        <div class="tilted-card-inner">
+                            <img src="图片/3.jpg" alt="Gallery Item 11" class="tilted-card-img">
+                        </div>
+                        <figcaption class="tilted-card-caption">作品 11</figcaption>
+                    </figure>
+                </div>
+                <div class="gallery-item hidden">
+                    <figure class="tilted-card-figure">
+                        <div class="tilted-card-inner">
+                            <img src="图片/4.jpg" alt="Gallery Item 12" class="tilted-card-img">
+                        </div>
+                        <figcaption class="tilted-card-caption">作品 12</figcaption>
+                    </figure>
+                </div>
+                <div class="gallery-item hidden">
+                    <figure class="tilted-card-figure">
+                        <div class="tilted-card-inner">
+                            <img src="图片/5.jpg" alt="Gallery Item 13" class="tilted-card-img">
+                        </div>
+                        <figcaption class="tilted-card-caption">作品 13</figcaption>
+                    </figure>
+                </div>
+                <div class="gallery-item hidden">
+                    <figure class="tilted-card-figure">
+                        <div class="tilted-card-inner">
+                            <img src="图片/6.jpg" alt="Gallery Item 14" class="tilted-card-img">
+                        </div>
+                        <figcaption class="tilted-card-caption">作品 14</figcaption>
+                    </figure>
+                </div>
+                <div class="gallery-item hidden">
+                    <figure class="tilted-card-figure">
+                        <div class="tilted-card-inner">
+                            <img src="图片/8.jpg" alt="Gallery Item 15" class="tilted-card-img">
+                        </div>
+                        <figcaption class="tilted-card-caption">作品 15</figcaption>
+                    </figure>
+                </div>
+                <div class="gallery-item hidden">
+                    <figure class="tilted-card-figure">
+                        <div class="tilted-card-inner">
+                            <img src="图片/9.jpg" alt="Gallery Item 16" class="tilted-card-img">
+                        </div>
+                        <figcaption class="tilted-card-caption">作品 16</figcaption>
+                    </figure>
+                </div>
+                <div class="gallery-item hidden">
+                    <figure class="tilted-card-figure">
+                        <div class="tilted-card-inner">
+                            <img src="图片/11.jpg" alt="Gallery Item 17" class="tilted-card-img">
+                        </div>
+                        <figcaption class="tilted-card-caption">作品 17</figcaption>
+                    </figure>
+                </div>
+                <div class="gallery-item hidden">
+                    <figure class="tilted-card-figure">
+                        <div class="tilted-card-inner">
+                            <img src="图片/12.png" alt="Gallery Item 18" class="tilted-card-img">
+                        </div>
+                        <figcaption class="tilted-card-caption">作品 18</figcaption>
+                    </figure>
+                </div>
+                <div class="gallery-item hidden">
+                    <figure class="tilted-card-figure">
+                        <div class="tilted-card-inner">
+                            <img src="图片/14.jpg" alt="Gallery Item 19" class="tilted-card-img">
+                        </div>
+                        <figcaption class="tilted-card-caption">作品 19</figcaption>
+                    </figure>
+                </div>
+                <div class="gallery-item hidden">
+                    <figure class="tilted-card-figure">
+                        <div class="tilted-card-inner">
+                            <img src="图片/17.jpg" alt="Gallery Item 20" class="tilted-card-img">
+                        </div>
+                        <figcaption class="tilted-card-caption">作品 20</figcaption>
+                    </figure>
+                </div>
+                <div class="gallery-item hidden">
+                    <figure class="tilted-card-figure">
+                        <div class="tilted-card-inner">
+                            <img src="图片/18.jpg" alt="Gallery Item 21" class="tilted-card-img">
+                        </div>
+                        <figcaption class="tilted-card-caption">作品 21</figcaption>
+                    </figure>
+                </div>
+                <div class="gallery-item hidden">
+                    <figure class="tilted-card-figure">
+                        <div class="tilted-card-inner">
+                            <img src="图片/32.jpg" alt="Gallery Item 22" class="tilted-card-img">
+                        </div>
+                        <figcaption class="tilted-card-caption">作品 22</figcaption>
+                    </figure>
+                </div>
+                <div class="gallery-item hidden">
+                    <figure class="tilted-card-figure">
+                        <div class="tilted-card-inner">
+                            <img src="图片/图片 (1).jpg" alt="Gallery Item 23" class="tilted-card-img">
+                        </div>
+                        <figcaption class="tilted-card-caption">作品 23</figcaption>
+                    </figure>
+                </div>
+                <div class="gallery-item hidden">
+                    <figure class="tilted-card-figure">
+                        <div class="tilted-card-inner">
+                            <img src="图片/图片 (7).jpg" alt="Gallery Item 24" class="tilted-card-img">
+                        </div>
+                        <figcaption class="tilted-card-caption">作品 24</figcaption>
+                    </figure>
+                </div>
+                <div class="gallery-item hidden">
+                    <figure class="tilted-card-figure">
+                        <div class="tilted-card-inner">
+                            <img src="图片/图片 (2).jpg" alt="Gallery Item 25" class="tilted-card-img">
+                        </div>
+                        <figcaption class="tilted-card-caption">作品 25</figcaption>
+                    </figure>
+                </div>
+                <div class="gallery-item hidden">
+                    <figure class="tilted-card-figure">
+                        <div class="tilted-card-inner">
+                            <img src="图片/图片 (4).jpg" alt="Gallery Item 26" class="tilted-card-img">
+                        </div>
+                        <figcaption class="tilted-card-caption">作品 26</figcaption>
+                    </figure>
+                </div>
+                <div class="gallery-item hidden">
+                    <figure class="tilted-card-figure">
+                        <div class="tilted-card-inner">
+                            <img src="图片/图片 (5).jpg" alt="Gallery Item 27" class="tilted-card-img">
+                        </div>
+                        <figcaption class="tilted-card-caption">作品 27</figcaption>
+                    </figure>
+                </div>
+                <div class="gallery-item hidden">
+                    <figure class="tilted-card-figure">
+                        <div class="tilted-card-inner">
+                            <img src="图片/图片 (6).jpg" alt="Gallery Item 28" class="tilted-card-img">
+                        </div>
+                        <figcaption class="tilted-card-caption">作品 28</figcaption>
+                    </figure>
+                </div>
+                <div class="gallery-item hidden">
+                    <figure class="tilted-card-figure">
+                        <div class="tilted-card-inner">
+                            <img src="图片/制作类似海报 (6).png" alt="Gallery Item 29" class="tilted-card-img">
+                        </div>
+                        <figcaption class="tilted-card-caption">作品 29</figcaption>
+                    </figure>
+                </div>
+            </div>
+            <div class="gallery-more-container">
+                <button id="loadMoreBtn" class="load-more-btn">显示更多</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="section-content">
+            <h2 class="section-title">生涯</h2>
+            <p class="section-subtitle">我的生涯</p>
+            <div class="card-grid">
+                <div class="magic-bento-card magic-bento-card--border-glow magic-bento-card--text-autohide">
+                    <div class="magic-bento-card__header">
+                        <span class="magic-bento-card__label">教育背景</span>
+                    </div>
+                    <div class="magic-bento-card__content">
+                        <h3 class="magic-bento-card__title">湖南民族职业学院</h3>
+                        <p class="magic-bento-card__description">主修设计专业，专注于视觉传达和品牌设计</p>
+                    </div>
+                </div>
+                <div class="magic-bento-card magic-bento-card--border-glow magic-bento-card--text-autohide">
+                    <div class="magic-bento-card__header">
+                        <span class="magic-bento-card__label">工作经验</span>
+                    </div>
+                    <div class="magic-bento-card__content">
+                        <h3 class="magic-bento-card__title">资深设计师</h3>
+                        <p class="magic-bento-card__description">7年设计经验，擅长品牌设计和视觉识别系统</p>
+                    </div>
+                </div>
+                <div class="magic-bento-card magic-bento-card--border-glow magic-bento-card--text-autohide">
+                    <div class="magic-bento-card__header">
+                        <span class="magic-bento-card__label">工作经历</span>
+                    </div>
+                    <div class="magic-bento-card__content">
+                        <p class="magic-bento-card__description">2019-2020 长沙蚂蚁星球传媒有限公司 — 设计专员<br>负责公司签约达人宣传方案、布景美化、宣传设计，市场推广策略、辅助达人优化完善达人各平台账号美化。<br><br>2020-2022 湖南晴天世纪化妆品有限公司 — 设计主管<br>负责产品宣发与新品发布支持，统筹各院区宣传方案策划及拍摄执行；负责招商会议宣传、人员分工、场景搭建与物料落地，保障活动高效推进。<br><br>2022-2024 大和国际购物中心 — 设计主管<br>负责场内活动策划与节点宣传方案制定，含节假日及主题活动；统筹 SP/PR 活动视觉、美陈、导视、灯箱等全案设计；跟进问题整改、物料安装与宣传上画审核。<br><br>2025-2026 尚佳膳食管理服务有限公司 — 企划主管<br>全面统筹企业宣传规划与落地执行，主导新食堂装修风格定位、方案优化及开业活动整体策划与组织实施。</p>
+                    </div>
+                </div>
+                <div class="magic-bento-card magic-bento-card--border-glow magic-bento-card--text-autohide">
+                    <div class="magic-bento-card__header">
+                        <span class="magic-bento-card__label">自我介绍</span>
+                    </div>
+                    <div class="magic-bento-card__content">
+                        <p class="magic-bento-card__description">拥有 7 年设计从业经验，业务覆盖品牌、商业、会展、活动等线上线下全场景，参与策划执行各类活动 150 余场。具备扎实的设计功底与成熟的活动策划能力，洞察力敏锐、逻辑清晰，擅长沟通协调与团队协作，组织执行能力突出。</p>
+                    </div>
+                </div>
+
+                <div class="magic-bento-card magic-bento-card--border-glow magic-bento-card--text-autohide">
+                    <div class="magic-bento-card__header">
+                        <span class="magic-bento-card__label">获得荣誉</span>
+                    </div>
+                    <div class="magic-bento-card__content">
+                        <p class="magic-bento-card__description">18年获得优秀义务兵，19年拿到五四青年奖</p>
+                    </div>
+                </div>
+
+                <div class="magic-bento-card magic-bento-card--border-glow magic-bento-card--text-autohide">
+                    <div class="magic-bento-card__header">
+                        <span class="magic-bento-card__label">不止设计</span>
+                    </div>
+                    <div class="magic-bento-card__content">
+
+                        <p class="magic-bento-card__description">23–25 年结合商业需求策划 PR/SP 活动 150 余场，单场最高参与 4000 + 人。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section gradient-title">
+                <h3>PORTFOLIO</h3>
+                <p>展示创意作品，分享设计理念</p>
+            </div>
+            <div class="footer-section">
+                <h3>快速链接</h3>
+                <ul>
+                    <li><a href="#home">首页</a></li>
+                    <li><a href="#work">作品</a></li>
+                    <li><a href="#gallery">画廊</a></li>
+                    <li><a href="#contact">生涯</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>生涯信息</h3>
+                <ul>
+                    <li>邮箱: 327246941@qq.com</li>
+                    <li>电话: 17769309157</li>
+                    <li>微信: J_eternally_</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2026 PORTFOLIO. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Mobile menu toggle (placeholder for future implementation)
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            alert('移动菜单功能可以在这里添加');
+        });
+
+        // Active navigation highlight on scroll
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        function updateActiveNav() {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveNav);
+        window.addEventListener('load', updateActiveNav);
+
+        // Theme Toggle Functionality
+        const themeToggle = document.getElementById('themeToggle');
+        const html = document.documentElement;
+        
+        // Check for saved theme preference or default to dark mode
+        const currentTheme = localStorage.getItem('theme') || 'dark';
+        html.setAttribute('data-theme', currentTheme);
+        
+        // Update toggle button icon based on current theme
+        function updateToggleIcon() {
+            const isLight = html.getAttribute('data-theme') === 'light';
+            const sunIcon = themeToggle.querySelector('.sun-icon');
+            const moonIcon = themeToggle.querySelector('.moon-icon');
+            
+            if (isLight) {
+                sunIcon.style.display = 'none';
+                moonIcon.style.display = 'block';
+            } else {
+                sunIcon.style.display = 'block';
+                moonIcon.style.display = 'none';
+            }
+        }
+        
+        // Initialize icon
+        updateToggleIcon();
+        
+        // Toggle theme on button click
+        themeToggle.addEventListener('click', function() {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateToggleIcon();
+        });
+        
+        // TextType functionality
+        function TextType(element, options = {}) {
+            const defaults = {
+                text: ['PORTFOLIO'],
+                typingSpeed: 50,
+                initialDelay: 0,
+                pauseDuration: 2000,
+                deletingSpeed: 30,
+                loop: true,
+                showCursor: true,
+                hideCursorWhileTyping: false,
+                cursorCharacter: '|',
+                variableSpeed: null
+            };
+            
+            const config = { ...defaults, ...options };
+            
+            const contentElement = element.querySelector('.text-type__content');
+            const cursorElement = element.querySelector('.text-type__cursor');
+            
+            if (!contentElement || !cursorElement) return;
+            
+            let displayedText = '';
+            let currentCharIndex = 0;
+            let isDeleting = false;
+            let currentTextIndex = 0;
+            let timeout;
+            
+            const textArray = Array.isArray(config.text) ? config.text : [config.text];
+            
+            const getRandomSpeed = () => {
+                if (!config.variableSpeed) return config.typingSpeed;
+                const { min, max } = config.variableSpeed;
+                return Math.random() * (max - min) + min;
+            };
+            
+            const executeTypingAnimation = () => {
+                if (isDeleting) {
+                    if (displayedText === '') {
+                        isDeleting = false;
+                        if (currentTextIndex === textArray.length - 1 && !config.loop) {
+                            return;
+                        }
+                        currentTextIndex = (currentTextIndex + 1) % textArray.length;
+                        currentCharIndex = 0;
+                        timeout = setTimeout(() => {}, config.pauseDuration);
+                    } else {
+                        timeout = setTimeout(() => {
+                            displayedText = displayedText.slice(0, -1);
+                            contentElement.textContent = displayedText;
+                            executeTypingAnimation();
+                        }, config.deletingSpeed);
+                    }
+                } else {
+                    const currentText = textArray[currentTextIndex];
+                    if (currentCharIndex < currentText.length) {
+                        timeout = setTimeout(() => {
+                            displayedText += currentText[currentCharIndex];
+                            contentElement.textContent = displayedText;
+                            currentCharIndex++;
+                            executeTypingAnimation();
+                        }, config.variableSpeed ? getRandomSpeed() : config.typingSpeed);
+                    } else if (textArray.length >= 1) {
+                        if (!config.loop && currentTextIndex === textArray.length - 1) {
+                            // Hide cursor when animation completes
+                            if (cursorElement) {
+                                cursorElement.style.display = 'none';
+                            }
+                            return;
+                        }
+                        timeout = setTimeout(() => {
+                            isDeleting = true;
+                            executeTypingAnimation();
+                        }, config.pauseDuration);
+                    }
+                }
+            };
+            
+            if (config.initialDelay > 0) {
+                timeout = setTimeout(executeTypingAnimation, config.initialDelay);
+            } else {
+                executeTypingAnimation();
+            }
+            
+            return {
+                stop: () => clearTimeout(timeout)
+            };
+        }
+        
+        // Initialize TextType for hero title
+        const heroTitle = document.querySelector('.hero-title');
+        if (heroTitle) {
+            TextType(heroTitle, {
+                text: ['PORTFOLIO'],
+                typingSpeed: 100,
+                initialDelay: 500,
+                pauseDuration: 2000,
+                deletingSpeed: 50,
+                loop: false
+            });
+        }
+
+        // Enhanced Floating Tilt Card Effect
+        function initGalleryEffects() {
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            galleryItems.forEach(function(item) {
+                const card = item.querySelector('.tilted-card-inner');
+                if (!card) return;
+
+                // Set initial transition for smooth animations
+                card.style.transition = 'all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)';
+
+                item.addEventListener('mousemove', function(e) {
+                    const rect = item.getBoundingClientRect();
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const offsetX = e.clientX - rect.left - centerX;
+                    const offsetY = e.clientY - rect.top - centerY;
+
+                    const rotateX = (offsetY / centerY) * -10;
+                    const rotateY = (offsetX / centerX) * 10;
+                    
+                    card.style.transform = 'scale(1.05) rotateX(' + rotateX + 'deg) rotateY(' + rotateY + 'deg) translateZ(20px)';
+                    card.style.boxShadow = '0 20px 40px rgba(168, 85, 247, 0.4)';
+                });
+
+                item.addEventListener('mouseenter', function() {
+                    card.style.transform = 'scale(1.05) rotateX(0deg) rotateY(0deg) translateZ(20px)';
+                    card.style.boxShadow = '0 20px 40px rgba(168, 85, 247, 0.4)';
+                });
+
+                item.addEventListener('mouseleave', function() {
+                    card.style.transform = 'scale(1) rotateX(0deg) rotateY(0deg) translateZ(0)';
+                    card.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.2)';
+                });
+            });
+        }
+
+        // Initialize gallery effects when DOM is loaded
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initGalleryEffects);
+        } else {
+            initGalleryEffects();
+        }
+
+        // Pass theme to details page
+        document.querySelector('a[href="vi-details.html"]').addEventListener('click', function(e) {
+            e.preventDefault();
+            const currentTheme = localStorage.getItem('theme') || 'dark';
+            window.location.href = `vi-details.html?theme=${currentTheme}`;
+        });
+
+        // Load More Button Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const loadMoreBtn = document.getElementById('loadMoreBtn');
+            const hiddenItems = document.querySelectorAll('.gallery-item.hidden');
+
+            if (loadMoreBtn) {
+                loadMoreBtn.addEventListener('click', function() {
+                    // Show all hidden gallery items
+                    hiddenItems.forEach(function(item) {
+                        item.classList.remove('hidden');
+                    });
+                    
+                    // Hide the load more button
+                    loadMoreBtn.classList.add('hidden');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
