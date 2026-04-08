@@ -64,6 +64,9 @@ git remote add origin https://github.com/in9o0Bu/portfolio.gitgit remote add ori
         }
 
         /* Day mode - Black logo */
+        [data-theme="light"] .logo picture source {
+            content: url('logo-black.webp');
+        }
         [data-theme="light"] .logo img {
             content: url('logo-black.png');
         }
@@ -1229,7 +1232,10 @@ git remote add origin https://github.com/in9o0Bu/portfolio.gitgit remote add ori
     <nav>
         <div class="nav-container">
             <a href="#home" class="logo">
-                <img src="logo.png" alt="Logo">
+                <picture>
+                    <source srcset="logo.webp" type="image/webp">
+                    <img src="logo.png" alt="Logo">
+                </picture>
             </a>
             <div class="nav-center">
                 <ul class="nav-links">
@@ -1329,7 +1335,10 @@ git remote add origin https://github.com/in9o0Bu/portfolio.gitgit remote add ori
                     </div>
                     <div class="work-content">
                         <a href="logo-details.html">
-                            <img src="logo设计.png" alt="Logo Type" style="width: 100%;" />
+                            <picture>
+                                <source srcset="logo设计.webp" type="image/webp">
+                                <img src="logo设计.png" alt="Logo Type" style="width: 100%;" />
+                            </picture>
                         </a>
                     </div>
                 </div>
@@ -1353,7 +1362,10 @@ git remote add origin https://github.com/in9o0Bu/portfolio.gitgit remote add ori
                     </div>
                     <div class="work-content">
                         <a href="vi-details.html">
-                            <img src="vi.png" alt="Visual Identity" style="width: 100%;" />
+                            <picture>
+                                <source srcset="vi.webp" type="image/webp">
+                                <img src="vi.png" alt="Visual Identity" style="width: 100%;" />
+                            </picture>
                         </a>
                     </div>
                 </div>
