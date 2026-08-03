@@ -3,15 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="张诣航的个人作品集 - Portfolio">
+    
+    <!-- 性能优化：DNS预解析 -->
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+    <link rel="dns-prefetch" href="https://unpkg.com">
+    
+    <!-- 性能优化：预连接 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://unpkg.com">
+    
     <title>PORTFOLIO - 张诣航 / Zhang Yh</title>
-    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
-    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-    <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
-git remote add origin https://github.com/in9o0Bu/portfolio.gitgit remote add origin https://github.com/in9o0Bu/portfolio.git
-    <link rel="stylesheet" href="LiquidEther.css">
-    <link rel="stylesheet" href="BorderGlow.css">
-    <link rel="stylesheet" href="TiltedCard.css">
+    
+    <!-- 优化字体加载 -->
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+QingKe+HuangYou&display=swap&font-display=swap" rel="stylesheet">
+    
+    <!-- 关键CSS内联，加速首屏渲染 -->
+    <style>
+        body{font-family:'Ma Shan Zheng','ZCOOL QingKe HuangYou',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#0f0f0f;color:#fff;margin:0;padding:0;overflow-x:hidden}
+        .loading-screen{position:fixed;top:0;left:0;width:100%;height:100%;background:#0f0f0f;display:flex;align-items:center;justify-content:center;z-index:9999;transition:opacity 0.5s}
+        .loading-spinner{width:50px;height:50px;border:3px solid #333;border-top-color:#4285f4;border-radius:50%;animation:spin 1s linear infinite}
+        @keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+    </style>
+    
+    <!-- 异步加载非关键CSS -->
+    <link rel="preload" href="LiquidEther.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" href="BorderGlow.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" href="TiltedCard.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+        <link rel="stylesheet" href="LiquidEther.css">
+        <link rel="stylesheet" href="BorderGlow.css">
+        <link rel="stylesheet" href="TiltedCard.css">
+    </noscript>
+    
+    <!-- 异步加载JavaScript库 -->
+    <script defer src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script defer src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script defer src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script defer src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
     <style>
         * {
             margin: 0;
@@ -1350,7 +1382,7 @@ git remote add origin https://github.com/in9o0Bu/portfolio.gitgit remote add ori
                     </div>
                     <div class="work-content">
                         <a href="event-details.html">
-                            <img src="图片3/1光瞬即逝.jpg" alt="Event Poster" style="width: 100%;" />
+                            <img src="图片3/1光瞬即逝.jpg" alt="Event Poster" style="width: 100%;" / loading="lazy">
                         </a>
                     </div>
                 </div>
@@ -1364,7 +1396,7 @@ git remote add origin https://github.com/in9o0Bu/portfolio.gitgit remote add ori
                         <a href="vi-details.html">
                             <picture>
                                 <source srcset="vi.webp" type="image/webp">
-                                <img src="vi.png" alt="Visual Identity" style="width: 100%;" />
+                                <img src="vi.png" alt="Visual Identity" style="width: 100%;" / loading="lazy">
                             </picture>
                         </a>
                     </div>
@@ -1384,7 +1416,7 @@ git remote add origin https://github.com/in9o0Bu/portfolio.gitgit remote add ori
                 <div class="gallery-item">
                     <figure class="tilted-card-figure">
                         <div class="tilted-card-inner">
-                            <img src="图片/图片 (3).jpg" alt="Gallery Item 1" class="tilted-card-img">
+                            <img src="图片/图片 (3).jpg" alt="Gallery Item 1" class="tilted-card-img" loading="lazy">
                         </div>
                         <figcaption class="tilted-card-caption">作品 1</figcaption>
                     </figure>
@@ -1392,7 +1424,7 @@ git remote add origin https://github.com/in9o0Bu/portfolio.gitgit remote add ori
                 <div class="gallery-item">
                     <figure class="tilted-card-figure">
                         <div class="tilted-card-inner">
-                            <img src="图片/10.jpg" alt="Gallery Item 2" class="tilted-card-img">
+                            <img src="图片/10.jpg" alt="Gallery Item 2" class="tilted-card-img" loading="lazy">
                         </div>
                         <figcaption class="tilted-card-caption">作品 2</figcaption>
                     </figure>
@@ -1401,7 +1433,7 @@ git remote add origin https://github.com/in9o0Bu/portfolio.gitgit remote add ori
                 <div class="gallery-item">
                     <figure class="tilted-card-figure">
                         <div class="tilted-card-inner">
-                            <img src="图片/2.jpg" alt="Gallery Item 3" class="tilted-card-img">
+                            <img src="图片/2.jpg" alt="Gallery Item 3" class="tilted-card-img" loading="lazy">
                         </div>
                         <figcaption class="tilted-card-caption">作品 3</figcaption>
                     </figure>
@@ -1409,7 +1441,7 @@ git remote add origin https://github.com/in9o0Bu/portfolio.gitgit remote add ori
                 <div class="gallery-item">
                     <figure class="tilted-card-figure">
                         <div class="tilted-card-inner">
-                            <img src="图片/16.jpg" alt="Gallery Item 4" class="tilted-card-img">
+                            <img src="图片/16.jpg" alt="Gallery Item 4" class="tilted-card-img" loading="lazy">
                         </div>
                         <figcaption class="tilted-card-caption">作品 4</figcaption>
                     </figure>
@@ -1417,7 +1449,7 @@ git remote add origin https://github.com/in9o0Bu/portfolio.gitgit remote add ori
                 <div class="gallery-item">
                     <figure class="tilted-card-figure">
                         <div class="tilted-card-inner">
-                            <img src="图片/19.jpg" alt="Gallery Item 5" class="tilted-card-img">
+                            <img src="图片/19.jpg" alt="Gallery Item 5" class="tilted-card-img" loading="lazy">
                         </div>
                         <figcaption class="tilted-card-caption">作品 5</figcaption>
                     </figure>
@@ -1425,7 +1457,7 @@ git remote add origin https://github.com/in9o0Bu/portfolio.gitgit remote add ori
                 <div class="gallery-item hidden">
                     <figure class="tilted-card-figure">
                         <div class="tilted-card-inner">
-                            <img src="图片/15.jpg" alt="Gallery Item 6" class="tilted-card-img">
+                            <img src="图片/15.jpg" alt="Gallery Item 6" class="tilted-card-img" loading="lazy">
                         </div>
                         <figcaption class="tilted-card-caption">作品 6</figcaption>
                     </figure>
@@ -1433,7 +1465,7 @@ git remote add origin https://github.com/in9o0Bu/portfolio.gitgit remote add ori
                 <div class="gallery-item hidden">
                     <figure class="tilted-card-figure">
                         <div class="tilted-card-inner">
-                            <img src="图片/7.jpg" alt="Gallery Item 7" class="tilted-card-img">
+                            <img src="图片/7.jpg" alt="Gallery Item 7" class="tilted-card-img" loading="lazy">
                         </div>
                         <figcaption class="tilted-card-caption">作品 7</figcaption>
                     </figure>
@@ -1441,7 +1473,7 @@ git remote add origin https://github.com/in9o0Bu/portfolio.gitgit remote add ori
                 <div class="gallery-item hidden">
                     <figure class="tilted-card-figure">
                         <div class="tilted-card-inner">
-                            <img src="图片/12.jpg" alt="Gallery Item 8" class="tilted-card-img">
+                            <img src="图片/12.jpg" alt="Gallery Item 8" class="tilted-card-img" loading="lazy">
                         </div>
                         <figcaption class="tilted-card-caption">作品 8</figcaption>
                     </figure>
@@ -1449,7 +1481,7 @@ git remote add origin https://github.com/in9o0Bu/portfolio.gitgit remote add ori
                 <div class="gallery-item hidden">
                     <figure class="tilted-card-figure">
                         <div class="tilted-card-inner">
-                            <img src="图片/13.jpg" alt="Gallery Item 9" class="tilted-card-img">
+                            <img src="图片/13.jpg" alt="Gallery Item 9" class="tilted-card-img" loading="lazy">
                         </div>
                         <figcaption class="tilted-card-caption">作品 9</figcaption>
                     </figure>
@@ -1457,7 +1489,7 @@ git remote add origin https://github.com/in9o0Bu/portfolio.gitgit remote add ori
                 <div class="gallery-item hidden">
                     <figure class="tilted-card-figure">
                         <div class="tilted-card-inner">
-                            <img src="图片/1.jpg" alt="Gallery Item 10" class="tilted-card-img">
+                            <img src="图片/1.jpg" alt="Gallery Item 10" class="tilted-card-img" loading="lazy">
                         </div>
                         <figcaption class="tilted-card-caption">作品 10</figcaption>
                     </figure>
@@ -1465,7 +1497,7 @@ git remote add origin https://github.com/in9o0Bu/portfolio.gitgit remote add ori
                 <div class="gallery-item hidden">
                     <figure class="tilted-card-figure">
                         <div class="tilted-card-inner">
-                            <img src="图片/3.jpg" alt="Gallery Item 11" class="tilted-card-img">
+                            <img src="图片/3.jpg" alt="Gallery Item 11" class="tilted-card-img" loading="lazy">
                         </div>
                         <figcaption class="tilted-card-caption">作品 11</figcaption>
                     </figure>
@@ -1473,7 +1505,7 @@ git remote add origin https://github.com/in9o0Bu/portfolio.gitgit remote add ori
                 <div class="gallery-item hidden">
                     <figure class="tilted-card-figure">
                         <div class="tilted-card-inner">
-                            <img src="图片/4.jpg" alt="Gallery Item 12" class="tilted-card-img">
+                            <img src="图片/4.jpg" alt="Gallery Item 12" class="tilted-card-img" loading="lazy">
                         </div>
                         <figcaption class="tilted-card-caption">作品 12</figcaption>
                     </figure>
@@ -1481,7 +1513,7 @@ git remote add origin https://github.com/in9o0Bu/portfolio.gitgit remote add ori
                 <div class="gallery-item hidden">
                     <figure class="tilted-card-figure">
                         <div class="tilted-card-inner">
-                            <img src="图片/5.jpg" alt="Gallery Item 13" class="tilted-card-img">
+                            <img src="图片/5.jpg" alt="Gallery Item 13" class="tilted-card-img" loading="lazy">
                         </div>
                         <figcaption class="tilted-card-caption">作品 13</figcaption>
                     </figure>
@@ -1489,7 +1521,7 @@ git remote add origin https://github.com/in9o0Bu/portfolio.gitgit remote add ori
                 <div class="gallery-item hidden">
                     <figure class="tilted-card-figure">
                         <div class="tilted-card-inner">
-                            <img src="图片/6.jpg" alt="Gallery Item 14" class="tilted-card-img">
+                            <img src="图片/6.jpg" alt="Gallery Item 14" class="tilted-card-img" loading="lazy">
                         </div>
                         <figcaption class="tilted-card-caption">作品 14</figcaption>
                     </figure>
@@ -1497,7 +1529,7 @@ git remote add origin https://github.com/in9o0Bu/portfolio.gitgit remote add ori
                 <div class="gallery-item hidden">
                     <figure class="tilted-card-figure">
                         <div class="tilted-card-inner">
-                            <img src="图片/8.jpg" alt="Gallery Item 15" class="tilted-card-img">
+                            <img src="图片/8.jpg" alt="Gallery Item 15" class="tilted-card-img" loading="lazy">
                         </div>
                         <figcaption class="tilted-card-caption">作品 15</figcaption>
                     </figure>
@@ -1505,7 +1537,7 @@ git remote add origin https://github.com/in9o0Bu/portfolio.gitgit remote add ori
                 <div class="gallery-item hidden">
                     <figure class="tilted-card-figure">
                         <div class="tilted-card-inner">
-                            <img src="图片/9.jpg" alt="Gallery Item 16" class="tilted-card-img">
+                            <img src="图片/9.jpg" alt="Gallery Item 16" class="tilted-card-img" loading="lazy">
                         </div>
                         <figcaption class="tilted-card-caption">作品 16</figcaption>
                     </figure>
@@ -1513,7 +1545,7 @@ git remote add origin https://github.com/in9o0Bu/portfolio.gitgit remote add ori
                 <div class="gallery-item hidden">
                     <figure class="tilted-card-figure">
                         <div class="tilted-card-inner">
-                            <img src="图片/11.jpg" alt="Gallery Item 17" class="tilted-card-img">
+                            <img src="图片/11.jpg" alt="Gallery Item 17" class="tilted-card-img" loading="lazy">
                         </div>
                         <figcaption class="tilted-card-caption">作品 17</figcaption>
                     </figure>
@@ -1521,7 +1553,7 @@ git remote add origin https://github.com/in9o0Bu/portfolio.gitgit remote add ori
                 <div class="gallery-item hidden">
                     <figure class="tilted-card-figure">
                         <div class="tilted-card-inner">
-                            <img src="图片/12.png" alt="Gallery Item 18" class="tilted-card-img">
+                            <img src="图片/12.png" alt="Gallery Item 18" class="tilted-card-img" loading="lazy">
                         </div>
                         <figcaption class="tilted-card-caption">作品 18</figcaption>
                     </figure>
@@ -1529,7 +1561,7 @@ git remote add origin https://github.com/in9o0Bu/portfolio.gitgit remote add ori
                 <div class="gallery-item hidden">
                     <figure class="tilted-card-figure">
                         <div class="tilted-card-inner">
-                            <img src="图片/14.jpg" alt="Gallery Item 19" class="tilted-card-img">
+                            <img src="图片/14.jpg" alt="Gallery Item 19" class="tilted-card-img" loading="lazy">
                         </div>
                         <figcaption class="tilted-card-caption">作品 19</figcaption>
                     </figure>
@@ -1537,7 +1569,7 @@ git remote add origin https://github.com/in9o0Bu/portfolio.gitgit remote add ori
                 <div class="gallery-item hidden">
                     <figure class="tilted-card-figure">
                         <div class="tilted-card-inner">
-                            <img src="图片/17.jpg" alt="Gallery Item 20" class="tilted-card-img">
+                            <img src="图片/17.jpg" alt="Gallery Item 20" class="tilted-card-img" loading="lazy">
                         </div>
                         <figcaption class="tilted-card-caption">作品 20</figcaption>
                     </figure>
@@ -1545,7 +1577,7 @@ git remote add origin https://github.com/in9o0Bu/portfolio.gitgit remote add ori
                 <div class="gallery-item hidden">
                     <figure class="tilted-card-figure">
                         <div class="tilted-card-inner">
-                            <img src="图片/18.jpg" alt="Gallery Item 21" class="tilted-card-img">
+                            <img src="图片/18.jpg" alt="Gallery Item 21" class="tilted-card-img" loading="lazy">
                         </div>
                         <figcaption class="tilted-card-caption">作品 21</figcaption>
                     </figure>
@@ -1553,7 +1585,7 @@ git remote add origin https://github.com/in9o0Bu/portfolio.gitgit remote add ori
                 <div class="gallery-item hidden">
                     <figure class="tilted-card-figure">
                         <div class="tilted-card-inner">
-                            <img src="图片/32.jpg" alt="Gallery Item 22" class="tilted-card-img">
+                            <img src="图片/32.jpg" alt="Gallery Item 22" class="tilted-card-img" loading="lazy">
                         </div>
                         <figcaption class="tilted-card-caption">作品 22</figcaption>
                     </figure>
@@ -1561,7 +1593,7 @@ git remote add origin https://github.com/in9o0Bu/portfolio.gitgit remote add ori
                 <div class="gallery-item hidden">
                     <figure class="tilted-card-figure">
                         <div class="tilted-card-inner">
-                            <img src="图片/图片 (1).jpg" alt="Gallery Item 23" class="tilted-card-img">
+                            <img src="图片/图片 (1).jpg" alt="Gallery Item 23" class="tilted-card-img" loading="lazy">
                         </div>
                         <figcaption class="tilted-card-caption">作品 23</figcaption>
                     </figure>
@@ -1569,7 +1601,7 @@ git remote add origin https://github.com/in9o0Bu/portfolio.gitgit remote add ori
                 <div class="gallery-item hidden">
                     <figure class="tilted-card-figure">
                         <div class="tilted-card-inner">
-                            <img src="图片/图片 (7).jpg" alt="Gallery Item 24" class="tilted-card-img">
+                            <img src="图片/图片 (7).jpg" alt="Gallery Item 24" class="tilted-card-img" loading="lazy">
                         </div>
                         <figcaption class="tilted-card-caption">作品 24</figcaption>
                     </figure>
@@ -1577,7 +1609,7 @@ git remote add origin https://github.com/in9o0Bu/portfolio.gitgit remote add ori
                 <div class="gallery-item hidden">
                     <figure class="tilted-card-figure">
                         <div class="tilted-card-inner">
-                            <img src="图片/图片 (2).jpg" alt="Gallery Item 25" class="tilted-card-img">
+                            <img src="图片/图片 (2).jpg" alt="Gallery Item 25" class="tilted-card-img" loading="lazy">
                         </div>
                         <figcaption class="tilted-card-caption">作品 25</figcaption>
                     </figure>
@@ -1585,7 +1617,7 @@ git remote add origin https://github.com/in9o0Bu/portfolio.gitgit remote add ori
                 <div class="gallery-item hidden">
                     <figure class="tilted-card-figure">
                         <div class="tilted-card-inner">
-                            <img src="图片/图片 (4).jpg" alt="Gallery Item 26" class="tilted-card-img">
+                            <img src="图片/图片 (4).jpg" alt="Gallery Item 26" class="tilted-card-img" loading="lazy">
                         </div>
                         <figcaption class="tilted-card-caption">作品 26</figcaption>
                     </figure>
@@ -1593,7 +1625,7 @@ git remote add origin https://github.com/in9o0Bu/portfolio.gitgit remote add ori
                 <div class="gallery-item hidden">
                     <figure class="tilted-card-figure">
                         <div class="tilted-card-inner">
-                            <img src="图片/图片 (5).jpg" alt="Gallery Item 27" class="tilted-card-img">
+                            <img src="图片/图片 (5).jpg" alt="Gallery Item 27" class="tilted-card-img" loading="lazy">
                         </div>
                         <figcaption class="tilted-card-caption">作品 27</figcaption>
                     </figure>
@@ -1601,7 +1633,7 @@ git remote add origin https://github.com/in9o0Bu/portfolio.gitgit remote add ori
                 <div class="gallery-item hidden">
                     <figure class="tilted-card-figure">
                         <div class="tilted-card-inner">
-                            <img src="图片/图片 (6).jpg" alt="Gallery Item 28" class="tilted-card-img">
+                            <img src="图片/图片 (6).jpg" alt="Gallery Item 28" class="tilted-card-img" loading="lazy">
                         </div>
                         <figcaption class="tilted-card-caption">作品 28</figcaption>
                     </figure>
@@ -1609,7 +1641,7 @@ git remote add origin https://github.com/in9o0Bu/portfolio.gitgit remote add ori
                 <div class="gallery-item hidden">
                     <figure class="tilted-card-figure">
                         <div class="tilted-card-inner">
-                            <img src="图片/制作类似海报 (6).png" alt="Gallery Item 29" class="tilted-card-img">
+                            <img src="图片/制作类似海报 (6).png" alt="Gallery Item 29" class="tilted-card-img" loading="lazy">
                         </div>
                         <figcaption class="tilted-card-caption">作品 29</figcaption>
                     </figure>

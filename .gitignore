@@ -56,3 +56,31 @@ Thumbs.db
 package-lock.json
 yarn.lock
 pnpm-lock.yaml
+
+# Backup files
+图片备份/
+
+# Compression and optimization scripts
+compress-images.js
+compress-root-images.js
+compress_images.ps1
+compress_images.py
+compress_images_simple.ps1
+optimize-images.js
+add-lazyload.js
+
+# AI related files
+google-ai-example.js
+google-ai-web.html
+ai-web-demo.html
+ai-alternatives.md
+
+# Test files
+test-gallery.html
+test-tilt.html
+
+# Documentation
+performance-tips.md
+
+# Config files
+package.json
